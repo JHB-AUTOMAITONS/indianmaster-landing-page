@@ -5,19 +5,19 @@ const steps = [
   {
     icon: FileText,
     step: "01",
-    title: "Post Your Job",
+    title: "Sector",
     desc: "Restaurant owners create a job listing in minutes with role details and requirements.",
   },
   {
     icon: UserCheck,
     step: "02",
-    title: "Workers Apply",
+    title: "Category",
     desc: "Skilled restaurant workers see your listing and apply instantly through the app.",
   },
   {
     icon: Handshake,
     step: "03",
-    title: "Hire the Best",
+    title: "Job role",
     desc: "Review profiles, ratings, and experience — then hire the perfect candidate.",
   },
 ];
@@ -36,7 +36,7 @@ const HowItWorksSection = () => {
             Simple Process
           </span>
           <h2 className="mt-3 font-display text-3xl font-bold text-foreground sm:text-4xl">
-            How <span className="text-gradient-gold">It Works</span>
+            If possible use <span className="text-gradient-gold">our app</span>
           </h2>
         </motion.div>
 

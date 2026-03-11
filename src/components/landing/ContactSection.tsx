@@ -9,15 +9,16 @@ const ContactSection = () => {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
+
     const form = e.currentTarget;
     const formData = new FormData(form);
-    
+
     // Convert to URLSearchParams so Apps Script can read `e.parameter` perfectly
     const data = new URLSearchParams();
     for (const [key, value] of formData.entries()) {
       data.append(key, value.toString());
     }
+    data.append("formType", "restaurant");
 
     try {
       await fetch(
@@ -81,7 +82,7 @@ const ContactSection = () => {
                   Request Received!
                 </h3>
                 <p className="mt-2 font-body text-sm text-muted-foreground">
-                  We'll get back to you within 24 hours.
+                  We'll get back to you shortly.
                 </p>
               </motion.div>
             ) : (

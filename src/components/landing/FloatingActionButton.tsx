@@ -10,15 +10,16 @@ const FloatingActionButton = () => {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
+
     const form = e.currentTarget;
     const formData = new FormData(form);
-    
+
     // Convert to URLSearchParams so Apps Script can read `e.parameter` perfectly
     const data = new URLSearchParams();
     for (const [key, value] of formData.entries()) {
       data.append(key, value.toString());
     }
+    data.append("formType", "restaurant");
 
     try {
       await fetch(
@@ -64,7 +65,7 @@ const FloatingActionButton = () => {
             className="fixed bottom-24 right-6 z-[100] w-[90vw] max-w-sm rounded-2xl border border-border/60 bg-white/80 p-6 shadow-elevated backdrop-blur-xl sm:w-96"
           >
             <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent opacity-50" />
-            
+
             <div className="mb-6 flex items-center justify-between">
               <div>
                 <h3 className="font-display text-xl font-bold text-foreground">
