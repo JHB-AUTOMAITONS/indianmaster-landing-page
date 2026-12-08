@@ -39,14 +39,14 @@ const AnimatedCounter = ({ target, suffix }: { target: number; suffix: string })
 
 const StatsSection = () => {
   return (
-    <section className="relative py-20 gradient-section">
+    <section className="relative py-14 lg:py-16 gradient-section">
       <div className="container mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-14"
+          className="text-center mb-10"
         >
           <h2 className="font-display text-3xl font-bold text-foreground sm:text-4xl">
             Trusted by <span className="text-gradient-gold">Thousands</span>
@@ -56,7 +56,7 @@ const StatsSection = () => {
           </p>
         </motion.div>
 
-        <div className="grid gap-8 sm:grid-cols-3">
+        <div className="grid gap-5 sm:grid-cols-3">
           {stats.map((stat, i) => (
             <motion.div
               key={stat.label}
@@ -64,9 +64,9 @@ const StatsSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.15 }}
-              className="glass-card rounded-2xl p-8 text-center shadow-card transition-transform hover:scale-105"
+              className="glass-card rounded-2xl p-6 text-center shadow-card transition-transform hover:scale-105"
             >
-              <stat.icon className={`mx-auto mb-4 h-10 w-10 ${stat.color}`} />
+              <stat.icon className={`mx-auto mb-3 h-9 w-9 ${stat.color}`} />
               <AnimatedCounter target={stat.value} suffix={stat.suffix} />
               <p className="mt-2 font-body text-sm text-muted-foreground">{stat.label}</p>
             </motion.div>

@@ -9,13 +9,13 @@ const HeroSection = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   return (
     <>
-      <section className="relative min-h-screen overflow-hidden gradient-hero pt-28 pb-20">
+      <section className="relative overflow-hidden gradient-hero pt-24 pb-12 lg:pt-28 lg:pb-16">
         {/* Decorative blobs */}
         <div className="absolute top-20 left-10 h-96 w-96 rounded-full bg-gradient-to-br from-accent/20 to-primary/10 blur-[100px] pointer-events-none" />
         <div className="absolute bottom-20 right-10 h-[30rem] w-[30rem] rounded-full bg-gradient-to-tl from-primary/15 to-accent/5 blur-[120px] pointer-events-none" />
 
         <div className="container mx-auto px-6">
-          <div className="grid items-center gap-12 lg:grid-cols-2">
+          <div className="grid items-center gap-10 lg:grid-cols-2">
             {/* Left content */}
             <motion.div
               initial={{ opacity: 0, x: -40 }}
@@ -27,7 +27,7 @@ const HeroSection = () => {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
-                className="mb-6 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5"
+                className="mb-5 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5"
               >
                 <span className="h-2 w-2 rounded-full bg-accent animate-pulse-primary" />
                 <span className="font-body text-xs font-semibold tracking-wide text-accent-foreground uppercase">
@@ -41,12 +41,12 @@ const HeroSection = () => {
                 in Minutes
               </h1>
 
-              <p className="mt-6 max-w-lg font-body text-lg leading-relaxed text-muted-foreground">
+              <p className="mt-5 max-w-lg font-body text-lg leading-relaxed text-muted-foreground">
                 IndianMaster helps restaurants quickly find trusted chefs, waiters,
                 and hospitality staff — While helping workers find the best Food and Hospitality jobs.
               </p>
 
-              <div className="mt-10 flex flex-wrap gap-4">
+              <div className="mt-7 flex flex-wrap gap-4">
                 <a
                   href="#contact"
                   className="group inline-flex items-center gap-2 gradient-gold rounded-xl px-8 py-4 font-body text-sm font-bold text-white shadow-gold transition-all hover:scale-105"
@@ -66,7 +66,7 @@ const HeroSection = () => {
               </div>
 
               {/* Mini stats */}
-              <div className="mt-12 flex items-center gap-8">
+              <div className="mt-8 flex items-center gap-8">
                 <div>
                   <p className="font-display text-2xl font-bold text-foreground">10K+</p>
                   <p className="font-body text-xs text-muted-foreground">Workers</p>

@@ -11,9 +11,9 @@ const benefits = [
 
 const ForRestaurantsSection = () => {
   return (
-    <section id="for-restaurants" className="py-24 bg-card">
+    <section id="for-restaurants" className="py-14 lg:py-16 bg-card">
       <div className="container mx-auto px-6">
-        <div className="grid items-center gap-16 lg:grid-cols-2">
+        <div className="grid items-center gap-10 lg:grid-cols-2">
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -29,7 +29,7 @@ const ForRestaurantsSection = () => {
               Everything you need to hire and manage the best restaurant staff, all in one platform.
             </p>
 
-            <div className="mt-10 grid gap-6 sm:grid-cols-2">
+            <div className="mt-8 grid gap-5 sm:grid-cols-2">
               {benefits.map((b, i) => (
                 <motion.div
                   key={b.title}
@@ -55,7 +55,7 @@ const ForRestaurantsSection = () => {
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="flex justify-center"
+            className="flex justify-center lg:-my-10"
           >
             <img
               src={restaurantTeam}

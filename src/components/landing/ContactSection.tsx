@@ -40,14 +40,14 @@ const ContactSection = () => {
   };
 
   return (
-    <section id="contact" className="py-24 gradient-section">
+    <section id="contact" className="py-14 lg:py-16 gradient-section">
       <div className="container mx-auto px-6">
         <div className="mx-auto max-w-lg">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-10"
+            className="text-center mb-8"
           >
             <span className="font-body text-xs font-semibold uppercase tracking-widest text-accent">
               Get Started
@@ -65,7 +65,7 @@ const ContactSection = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="relative overflow-hidden rounded-2xl border border-border/60 bg-white/60 p-8 shadow-elevated backdrop-blur-xl"
+            className="relative overflow-hidden rounded-2xl border border-border/60 bg-white/60 p-6 shadow-elevated sm:p-8 backdrop-blur-xl"
           >
             {/* Subtle inner highlight */}
             <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent opacity-50" />

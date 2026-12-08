@@ -24,13 +24,13 @@ const steps = [
 
 const HowItWorksSection = () => {
   return (
-    <section id="how-it-works" className="py-24 gradient-section">
+    <section id="how-it-works" className="py-14 lg:py-16 gradient-section">
       <div className="container mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-10"
         >
           <span className="font-body text-xs font-semibold uppercase tracking-widest text-accent">
             Simple Process
@@ -53,7 +53,7 @@ const HowItWorksSection = () => {
               transition={{ delay: i * 0.2 }}
               className="relative text-center"
             >
-              <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-2xl gradient-gold shadow-gold">
+              <div className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-2xl gradient-gold shadow-gold">
                 <s.icon className="h-9 w-9 text-white" />
               </div>
               <span className="font-display text-5xl font-bold text-accent/15">{s.step}</span>

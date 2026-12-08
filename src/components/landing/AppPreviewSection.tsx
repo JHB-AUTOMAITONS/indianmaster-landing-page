@@ -5,13 +5,13 @@ import appMockup3 from "@/assets/app-mockup-34.png";
 
 const AppPreviewSection = () => {
   return (
-    <section className="py-24 bg-card overflow-hidden">
+    <section className="py-14 lg:py-16 bg-card overflow-hidden">
       <div className="container mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-8"
         >
           <span className="font-body text-xs font-semibold uppercase tracking-widest text-accent">
             App Preview
@@ -24,7 +24,7 @@ const AppPreviewSection = () => {
           </p>
         </motion.div>
 
-        <div className="flex items-center justify-center gap-6 sm:gap-10">
+        <div className="-mt-4 -mb-8 flex items-center justify-center gap-6 sm:gap-10 lg:-mt-8 lg:-mb-20">
           <motion.div
             initial={{ opacity: 0, x: -40, rotate: -5 }}
             whileInView={{ opacity: 1, x: 0, rotate: -5 }}

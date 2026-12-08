@@ -12,13 +12,13 @@ const categories = [
 
 const CategoriesSection = () => {
   return (
-    <section className="py-24 bg-card">
+    <section className="py-14 lg:py-16 bg-card">
       <div className="container mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-10"
         >
           <span className="font-body text-xs font-semibold uppercase tracking-widest text-accent">
             Worker Categories
@@ -31,7 +31,7 @@ const CategoriesSection = () => {
           </p>
         </motion.div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {categories.map((cat, i) => (
             <motion.div
               key={cat.title}
@@ -40,9 +40,9 @@ const CategoriesSection = () => {
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
               whileHover={{ y: -8, scale: 1.02 }}
-              className="group cursor-pointer rounded-2xl border border-border bg-card p-8 shadow-soft transition-all duration-300 hover:border-accent/30 hover:shadow-elevated hover:bg-white/60 backdrop-blur-sm"
+              className="group cursor-pointer rounded-2xl border border-border bg-card p-6 shadow-soft transition-all duration-300 hover:border-accent/30 hover:shadow-elevated hover:bg-white/60 backdrop-blur-sm"
             >
-              <div className="mb-5 inline-flex rounded-xl bg-primary/10 p-4 transition-all duration-300 group-hover:bg-primary group-hover:shadow-md group-hover:-translate-y-1">
+              <div className="mb-4 inline-flex rounded-xl bg-primary/10 p-3.5 transition-all duration-300 group-hover:bg-primary group-hover:shadow-md group-hover:-translate-y-1">
                 <cat.icon className="h-7 w-7 text-primary transition-colors duration-300 group-hover:text-white" />
               </div>
               <h3 className="font-display text-xl font-semibold text-foreground">

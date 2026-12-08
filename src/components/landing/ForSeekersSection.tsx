@@ -9,13 +9,13 @@ const perks = [
 
 const ForSeekersSection = () => {
   return (
-    <section id="for-seekers" className="py-24 gradient-section">
+    <section id="for-seekers" className="py-14 lg:py-16 gradient-section">
       <div className="container mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-10"
         >
           <span className="font-body text-xs font-semibold uppercase tracking-widest text-accent">
             For Job Seekers
@@ -28,7 +28,7 @@ const ForSeekersSection = () => {
           </p>
         </motion.div>
 
-        <div className="grid gap-8 md:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-3">
           {perks.map((p, i) => (
             <motion.div
               key={p.title}
@@ -37,9 +37,9 @@ const ForSeekersSection = () => {
               viewport={{ once: true }}
               transition={{ delay: i * 0.15 }}
               whileHover={{ y: -6 }}
-              className="rounded-2xl border border-border bg-card p-8 text-center shadow-card transition-shadow hover:shadow-elevated"
+              className="rounded-2xl border border-border bg-card p-6 text-center shadow-card transition-shadow hover:shadow-elevated"
             >
-              <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl gradient-navy">
+              <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl gradient-navy">
                 <p.icon className="h-7 w-7 text-primary-foreground" />
               </div>
               <h3 className="font-display text-lg font-semibold text-foreground">{p.title}</h3>
