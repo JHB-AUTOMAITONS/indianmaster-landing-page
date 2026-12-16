@@ -25,89 +25,10 @@ export const business = {
   grievanceOfficer: { name: "S. Kumaravel", email: "grievance@indianmaster.com" },
 };
 
-export interface PricingPlan {
-  name: string;
-  /** Price per month in Indian Rupees, before GST. */
-  monthlyInr: number;
-  /** Price per year in Indian Rupees, before GST. null = no annual option. */
-  annualInr: number | null;
-  jobPosts: string;
-  liveFor: string;
-  contactViews: string;
-  features: string[];
-  highlighted?: boolean;
-}
-
-/** Employer plans. Job seekers use the app free of charge. */
-export const pricingPlans: PricingPlan[] = [
-  {
-    name: "Free",
-    monthlyInr: 0,
-    annualInr: null,
-    jobPosts: "1 per 30 days",
-    liveFor: "15 days",
-    contactViews: "10 per post",
-    features: ["Employer profile", "View applicants to your own post"],
-  },
-  {
-    name: "Starter",
-    monthlyInr: 1999,
-    annualInr: 19999,
-    jobPosts: "5 active",
-    liveFor: "30 days",
-    contactViews: "100 per month",
-    features: ["Employer profile", "Candidate database access", "Applicant management"],
-  },
-  {
-    name: "Professional",
-    monthlyInr: 4999,
-    annualInr: 49999,
-    jobPosts: "20 active",
-    liveFor: "30 days",
-    contactViews: "Unlimited",
-    features: [
-      "Advanced candidate search",
-      "Unlimited profile viewing",
-      "Priority listings",
-      "Applicant tracking",
-      "Recruitment reports",
-    ],
-    highlighted: true,
-  },
-  {
-    name: "Enterprise",
-    monthlyInr: 9999,
-    annualInr: 99999,
-    jobPosts: "50 active",
-    liveFor: "45 days",
-    contactViews: "Unlimited",
-    features: [
-      "Multiple branch management",
-      "Advanced dashboard",
-      "Priority candidate search",
-      "Analytics",
-      "Dedicated support",
-      "Multiple employer accounts",
-    ],
-  },
-];
-
-export interface AddOn {
-  name: string;
-  /** Price in Indian Rupees before GST. null = negotiated. */
-  priceInr: number | null;
-  details: string;
-}
-
-export const addOns: AddOn[] = [
-  { name: "Single job posting", priceInr: 499, details: "Live for 30 days. No plan needed." },
-  {
-    name: "Featured job promotion",
-    priceInr: 999,
-    details: "Top placement for 7 days. An add-on to an existing live post; it does not extend the post's live days.",
-  },
-  { name: "Custom enterprise package", priceInr: null, details: "For larger or specific hiring needs. Price is negotiable." },
-];
+// NOTE: The static `PricingPlan`/`pricingPlans` and `AddOn`/`addOns` exports that used to live
+// here were removed because `src/pages/Pricing.tsx` now renders plans and add-ons live from the
+// backend API via `usePricingData()` (see `src/lib/api/pricing.ts`). They were unused elsewhere
+// (verified via grep across `src`) at the time of removal.
 
 export const jobPostingRules: string[] = [
   "“Active” means job posts live at the same time. The limit applies at any point during the plan; on annual plans the same limit applies all year.",

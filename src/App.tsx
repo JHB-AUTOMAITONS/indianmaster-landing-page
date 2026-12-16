@@ -19,7 +19,9 @@ const DeleteAccount = lazy(() => import("./pages/DeleteAccount.tsx"));
 
 const PageFallback = () => <div className="min-h-screen bg-background" aria-busy="true" />;
 
-const queryClient = new QueryClient();
+// Exported so tests can clear cached query data between renders of <App /> (it's a module-level
+// singleton, shared across every mount within a test file).
+export const queryClient = new QueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
