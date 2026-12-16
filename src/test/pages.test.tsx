@@ -1,10 +1,18 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { render, screen, waitFor, within } from "@testing-library/react";
-import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import App from "@/App";
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import App, { queryClient } from "@/App";
 import { pageSeo } from "@/config/seo";
 import { canonicalUrl } from "@/lib/seo";
+import { fetchAddons, fetchPlans } from "@/lib/api/pricing";
+
+// /pricing now renders plans/add-ons fetched live from the backend API via usePricingData, so
+// that client is mocked here instead of relying on static copy baked into the page.
+vi.mock("@/lib/api/pricing", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/api/pricing")>();
+  return { ...actual, fetchPlans: vi.fn(), fetchAddons: vi.fn() };
+});
 
 const pages = [
   { key: "home", h1: /Hire skilled and unskilled/i },
@@ -36,6 +44,17 @@ beforeAll(() => {
     }
     Object.defineProperty(window, "IntersectionObserver", { writable: true, value: IO });
   }
+});
+
+beforeEach(() => {
+  // Default resolved values for the mocked pricing client so routes that merely render
+  // /pricing in passing (without asserting on plan/add-on data) don't hit react-query's
+  // "Query data cannot be undefined" warning. Individual tests may override these.
+  vi.mocked(fetchPlans).mockResolvedValue([]);
+  vi.mocked(fetchAddons).mockResolvedValue([]);
+  // The App's QueryClient is a module-level singleton, so cached pricing data from one test's
+  // render would otherwise leak into the next (react-query's staleTime keeps it fresh).
+  queryClient.clear();
 });
 
 afterEach(() => {
@@ -102,7 +121,6 @@ describe("SEO metadata", () => {
 
 describe("business facts from the client details form", () => {
   it.each([
-    ["/pricing", ["₹1,999", "₹19,999", "₹4,999", "₹49,999", "₹9,999", "₹99,999", "₹499", "₹999", "GST"]],
     ["/contact", ["Indian Hospitality Workforce Private Limited", "33AAJCI1817K1ZK", "+91 8667361472", "support@indianmaster.com", "grievance@indianmaster.com"]],
     ["/terms", ["Dharmapuri, Tamil Nadu", "S. Kumaravel"]],
     ["/refund-policy", ["7 calendar days", "5–7 business days", "until the end of the current subscription period"]],
@@ -114,6 +132,34 @@ describe("business facts from the client details form", () => {
     await screen.findByRole("heading", { level: 1 });
     const text = document.body.textContent?.replace(/\s+/g, " ") ?? "";
     for (const value of expected) expect(text).toContain(value);
+    expect(text).not.toMatch(/to be confirmed|being finalised/i);
+  });
+
+  it("/pricing shows the confirmed details and no placeholders", async () => {
+    const plans = [
+      { id: "p1", name: "Free", role: "HIRER", price: 0, currency: "INR", durationDays: 15, description: "", features: [], isCustom: false, displayOrder: 1, monthlyPrice: 0, annualPrice: null, monthlyDurationDays: 15, annualDurationDays: null, jobPostLimit: 1, jobPostLimitUnlimited: false, jobPostQuotaPeriod: "ROLLING_30D", jobLiveDays: 15, contactViewLimit: 10, contactViewLimitUnlimited: false, contactViewQuotaPeriod: "PER_JOB" },
+      { id: "p2", name: "Starter", role: "HIRER", price: 1999, currency: "INR", durationDays: 30, description: "", features: [], isCustom: false, displayOrder: 2, monthlyPrice: 1999, annualPrice: 19999, monthlyDurationDays: 30, annualDurationDays: 365, jobPostLimit: 5, jobPostLimitUnlimited: false, jobPostQuotaPeriod: "ACTIVE_CONCURRENT", jobLiveDays: 30, contactViewLimit: 100, contactViewLimitUnlimited: false, contactViewQuotaPeriod: "MONTHLY" },
+      { id: "p3", name: "Professional", role: "HIRER", price: 4999, currency: "INR", durationDays: 30, description: "", features: [], isCustom: false, displayOrder: 3, monthlyPrice: 4999, annualPrice: 49999, monthlyDurationDays: 30, annualDurationDays: 365, jobPostLimit: 20, jobPostLimitUnlimited: false, jobPostQuotaPeriod: "ACTIVE_CONCURRENT", jobLiveDays: 30, contactViewLimit: null, contactViewLimitUnlimited: true, contactViewQuotaPeriod: "UNLIMITED" },
+      { id: "p4", name: "Enterprise", role: "HIRER", price: 9999, currency: "INR", durationDays: 30, description: "", features: [], isCustom: false, displayOrder: 4, monthlyPrice: 9999, annualPrice: 99999, monthlyDurationDays: 30, annualDurationDays: 365, jobPostLimit: 50, jobPostLimitUnlimited: false, jobPostQuotaPeriod: "ACTIVE_CONCURRENT", jobLiveDays: 45, contactViewLimit: null, contactViewLimitUnlimited: true, contactViewQuotaPeriod: "UNLIMITED" },
+      { id: "p5", name: "Enterprise Custom", role: "HIRER", price: null, currency: "INR", durationDays: null, description: "", features: [], isCustom: true, displayOrder: 5, monthlyPrice: null, annualPrice: null, monthlyDurationDays: null, annualDurationDays: null, jobPostLimit: null, jobPostLimitUnlimited: true, jobPostQuotaPeriod: "UNLIMITED", jobLiveDays: 45, contactViewLimit: null, contactViewLimitUnlimited: true, contactViewQuotaPeriod: "UNLIMITED" },
+    ];
+    const addons = [
+      { id: "a1", code: "SINGLE_JOB_POST", name: "Single job posting", description: "Live for 30 days. No plan needed.", price: 499, currency: "INR", displayOrder: 1 },
+      { id: "a2", code: "FEATURED_PROMOTION", name: "Featured job promotion", description: "Top placement for 7 days.", price: 999, currency: "INR", displayOrder: 2 },
+    ];
+    vi.mocked(fetchPlans).mockResolvedValue(plans);
+    vi.mocked(fetchAddons).mockResolvedValue(addons);
+
+    renderAt("/pricing");
+    await screen.findByRole("heading", { level: 1 });
+    await screen.findByText("₹1,999");
+
+    // Monthly pricing is shown by default; annual prices only appear once the Annual toggle
+    // is selected (covered by the entitlements/toggle behaviour, not this static-copy check).
+    const text = document.body.textContent?.replace(/\s+/g, " ") ?? "";
+    for (const value of ["₹1,999", "₹4,999", "₹9,999", "₹499", "₹999", "GST"]) {
+      expect(text).toContain(value);
+    }
     expect(text).not.toMatch(/to be confirmed|being finalised/i);
   });
 });

@@ -1,10 +1,50 @@
 import { motion } from "framer-motion";
-import { useState } from "react";
-import { Send } from "lucide-react";
+import { useMemo, useState } from "react";
+import { Send, Sparkles } from "lucide-react";
+import { useLocation, useSearchParams } from "react-router-dom";
+
+/**
+ * Plan context can arrive from the Pricing page's "Contact Sales" CTA either via
+ * router state (`location.state.plan` / `planName`) or a `?plan=` query param.
+ * Support both defensively since either mechanism may be used.
+ */
+const ENQUIRY_TYPES = [
+  "General enquiry",
+  "Pricing — Enterprise (Custom)",
+  "Support / account issue",
+  "Other",
+] as const;
+
+const isEnterpriseCustomValue = (value: unknown): boolean =>
+  typeof value === "string" && /enterprise/i.test(value);
+
+const useEnterprisePlanContext = () => {
+  const location = useLocation();
+  const [searchParams] = useSearchParams();
+
+  return useMemo(() => {
+    const state = (location.state ?? null) as { plan?: string; planName?: string } | null;
+    const queryPlan = searchParams.get("plan");
+
+    const matched =
+      isEnterpriseCustomValue(state?.plan) ||
+      isEnterpriseCustomValue(state?.planName) ||
+      isEnterpriseCustomValue(queryPlan);
+
+    return {
+      isEnterpriseCustom: matched,
+      rawPlanContext: state?.planName ?? state?.plan ?? queryPlan ?? null,
+    };
+  }, [location.state, searchParams]);
+};
 
 const ContactSection = () => {
+  const { isEnterpriseCustom, rawPlanContext } = useEnterprisePlanContext();
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [enquiryType, setEnquiryType] = useState<string>(
+    isEnterpriseCustom ? ENQUIRY_TYPES[1] : ENQUIRY_TYPES[0],
+  );
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -19,6 +59,9 @@ const ContactSection = () => {
       data.append(key, value.toString());
     }
     data.append("formType", "restaurant");
+    if (rawPlanContext) {
+      data.append("Plan Context", rawPlanContext);
+    }
 
     try {
       await fetch(
@@ -58,6 +101,14 @@ const ContactSection = () => {
             <p className="mt-3 font-body text-sm text-muted-foreground">
               Restaurant owners — fill in your details and we'll get you set up.
             </p>
+            {isEnterpriseCustom && (
+              <div className="mx-auto mt-4 flex max-w-md items-center justify-center gap-2 rounded-xl border border-accent/30 bg-accent/10 px-4 py-2.5 text-left">
+                <Sparkles className="h-4 w-4 flex-shrink-0 text-accent" />
+                <p className="font-body text-sm text-foreground">
+                  You're enquiring about: <strong>Enterprise (Custom pricing)</strong>
+                </p>
+              </div>
+            )}
           </motion.div>
 
           <motion.div
@@ -87,6 +138,24 @@ const ContactSection = () => {
               </motion.div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5">
+                <div>
+                  <label className="font-body text-sm font-medium text-foreground">
+                    Enquiry Type
+                  </label>
+                  <select
+                    required
+                    name="Enquiry Type"
+                    value={enquiryType}
+                    onChange={(e) => setEnquiryType(e.target.value)}
+                    className="mt-1.5 w-full rounded-xl border border-border bg-background px-4 py-3 font-body text-sm text-foreground focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+                  >
+                    {ENQUIRY_TYPES.map((type) => (
+                      <option key={type} value={type}>
+                        {type}
+                      </option>
+                    ))}
+                  </select>
+                </div>
                 <div>
                   <label className="font-body text-sm font-medium text-foreground">
                     Owner Name
