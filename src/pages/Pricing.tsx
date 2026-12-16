@@ -212,8 +212,14 @@ const AddonCard = ({ addon }: { addon: PublicAddon }) => (
   <div className="rounded-2xl border border-border bg-card p-6 shadow-soft">
     <h3 className="font-display text-lg font-semibold text-foreground">{addon.name}</h3>
     <p className="mt-3 font-display text-2xl font-bold text-foreground">
-      {formatInr(addon.price)}
-      <span className="ml-1 font-body text-sm font-medium text-muted-foreground">+ GST</span>
+      {addon.price == null ? (
+        "Negotiable"
+      ) : (
+        <>
+          {formatInr(addon.price)}
+          <span className="ml-1 font-body text-sm font-medium text-muted-foreground">+ GST</span>
+        </>
+      )}
     </p>
     <p className="mt-3 font-body text-sm leading-relaxed text-muted-foreground">{addon.description}</p>
     <Link

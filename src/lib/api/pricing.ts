@@ -51,8 +51,8 @@ export interface PublicAddon {
   code: string;
   name: string;
   description: string;
-  /** Rupees. */
-  price: number;
+  /** Rupees. null = negotiated price. */
+  price: number | null;
   currency?: string;
   displayOrder: number;
 }

@@ -5,7 +5,7 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vite
 import App, { queryClient } from "@/App";
 import { pageSeo } from "@/config/seo";
 import { canonicalUrl } from "@/lib/seo";
-import { fetchAddons, fetchPlans } from "@/lib/api/pricing";
+import { fetchAddons, fetchPlans, PricingApiError } from "@/lib/api/pricing";
 
 // /pricing now renders plans/add-ons fetched live from the backend API via usePricingData, so
 // that client is mocked here instead of relying on static copy baked into the page.
@@ -133,6 +133,18 @@ describe("business facts from the client details form", () => {
     const text = document.body.textContent?.replace(/\s+/g, " ") ?? "";
     for (const value of expected) expect(text).toContain(value);
     expect(text).not.toMatch(/to be confirmed|being finalised/i);
+  });
+
+  it("/pricing shows the approved prices when the API is unavailable", async () => {
+    vi.mocked(fetchPlans).mockRejectedValue(new PricingApiError("not configured", "MISSING_API_BASE_URL"));
+    vi.mocked(fetchAddons).mockRejectedValue(new PricingApiError("not configured", "MISSING_API_BASE_URL"));
+
+    renderAt("/pricing");
+    await screen.findByText("₹4,999");
+
+    const text = document.body.textContent ?? "";
+    for (const value of ["₹1,999", "₹9,999", "₹499", "₹999", "Negotiable"]) expect(text).toContain(value);
+    expect(text).not.toMatch(/load pricing plans|not configured/i);
   });
 
   it("/pricing shows the confirmed details and no placeholders", async () => {
